@@ -8,18 +8,19 @@
 :root{--bg:#FAF3EB;--card:#FFFCF8;--tx:#4A2F38;--mut:#8C6F78;--pk:#FFC5D3;--pkd:#E8869F;--bd:#F1DCD6}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px system-ui,-apple-system,sans-serif;padding-top:env(safe-area-inset-top,0px)}
 [hidden]{display:none!important}
-.wrap{max-width:520px;margin:0 auto;padding:14px 14px 90px}
+.wrap{max-width:520px;margin:0 auto;padding:14px 14px 96px}
 header{display:flex;justify-content:space-between;align-items:center;gap:8px}
 h1{font-size:1.3rem;margin:6px 0}h2{font-size:1rem;margin:22px 0 8px;color:var(--mut)}
 select,input{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 10px}
 .note{color:var(--mut);font-size:.85rem;margin:4px 0}
 .role-pill{background:var(--pk);color:var(--tx);padding:3px 9px;border-radius:99px;font-weight:600;font-size:.82rem}
 .hi{background:var(--pk);border-radius:18px;padding:16px 18px;margin:10px 0;font:700 1.15rem/1.35 system-ui}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin:10px 0;font-size:.92rem;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin:10px 0;font-size:.92rem;line-height:1.55}
+.rem-warn{background:#FFF0E5;border:1px solid #F2B58D;color:#9A4716;border-radius:8px;padding:3px 8px;margin:2px 0;font-weight:600;display:inline-block}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:88px;border-radius:16px;border:2px solid var(--pk);background:var(--card);color:var(--tx);font:600 1rem system-ui;cursor:pointer}
+.grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:88px;border-radius:16px;border:2px solid var(--pk);background:var(--card);color:var(--tx);font:600 1rem system-ui;cursor:pointer;transition:transform .08s,background .12s}
 .grid button:last-child:nth-child(odd){grid-column:1/-1}
-.grid button span{font-size:1.9rem}.grid button:active{background:var(--pk)}
+.grid button span{font-size:1.9rem}.grid button:active{background:var(--pk);transform:scale(.98)}
 .pick{display:grid;gap:12px;margin:16px 0}
 .pick button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 12px;border-radius:20px;border:2px solid var(--pk);background:var(--card);color:var(--tx);font:700 1.2rem system-ui;cursor:pointer}
 .pick button span{font-size:2.6rem}.pick button small{font:400 .82rem system-ui;color:var(--mut)}.pick button:active{background:var(--pk)}
@@ -48,11 +49,20 @@ select,input{font:inherit;color:var(--tx);background:var(--card);border:1px soli
 .clk-wrap svg{width:100%;height:auto;display:block;overflow:visible}
 .clk-hint{text-align:center;font-size:.84rem;opacity:.85;margin-top:6px;cursor:pointer;text-decoration:underline;text-decoration-style:dotted}
 
-/* Toast pencatatan cepat */
-#toast{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:496px;margin:0 auto;background:var(--card);border:1.5px solid var(--pkd);border-radius:14px;padding:12px;box-shadow:0 4px 18px rgba(74,47,56,.18);z-index:15}
-#toast .trow{display:flex;gap:6px;margin-top:6px}#toast input{flex:1;min-width:0}
-#toast button{border:0;border-radius:10px;padding:7px 12px;font:600 .9rem system-ui;cursor:pointer}
-#tsave{background:var(--pk);color:var(--tx)}#tundo{background:var(--bd);color:var(--tx)}
+/* Toast One-Tap Ringkas + Expandable Detail/Jam */
+#toast{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:496px;margin:0 auto;background:var(--card);border:1.5px solid var(--pkd);border-radius:16px;padding:11px 12px;box-shadow:0 6px 22px rgba(74,47,56,.2);z-index:15}
+.t-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.t-btns{display:flex;gap:6px}
+#toast button{border:0;border-radius:10px;padding:6px 11px;font:600 .85rem system-ui;cursor:pointer}
+#texp{background:var(--pk);color:var(--tx)}
+#tundo{background:var(--bd);color:var(--tx)}
+#tsave{background:var(--pk);color:var(--tx);padding:8px 14px}
+#tclose{background:var(--bd);color:var(--tx);padding:8px 12px}
+#tdetail{margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)}
+.trow{display:flex;gap:6px;margin-top:6px;align-items:center}#tdetail input{flex:1;min-width:0}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.chips button{background:#FFF4F7!important;border:1px solid var(--pkd)!important;color:var(--tx)!important;border-radius:99px!important;padding:4px 10px!important;font-size:.8rem!important}
+.chips button:active{background:var(--pk)!important}
 
 /* Bottom Sheet Riwayat & Modal Edit */
 .sheet-bg{position:fixed;inset:0;background:rgba(74,47,56,.48);display:flex;align-items:flex-end;justify-content:center;z-index:25}
@@ -128,11 +138,30 @@ select,input{font:inherit;color:var(--tx);background:var(--card);border:1px soli
   <div class="exp"><button data-r="d">Hari ini</button><button data-r="w">7 hari</button><button data-r="m">Bulan ini</button></div>
 </div></div>
 
-<!-- Toast pencatatan cepat + ubah waktu -->
+<!-- Toast One-Tap Ringkas (Opsi 1) -->
 <div id="toast" hidden>
-  <span id="tmsg" style="font-weight:600;font-size:.92rem"></span>
-  <div class="trow"><input id="tts" type="datetime-local" title="Ubah waktu kejadian"></div>
-  <div class="trow"><input id="tin"><button id="tsave">Simpan</button><button id="tundo">Batal</button></div>
+  <div class="t-bar">
+    <span id="tmsg" style="font-weight:600;font-size:.9rem"></span>
+    <div class="t-btns">
+      <button id="texp">+ Detail / Jam</button>
+      <button id="tundo">Batalkan</button>
+    </div>
+  </div>
+  <div id="tdetail" hidden>
+    <div class="trow">
+      <input id="tts" type="datetime-local" title="Ubah waktu kejadian">
+      <div class="chips" style="margin-top:0">
+        <button type="button" data-shift="-15">-15m</button>
+        <button type="button" data-shift="-30">-30m</button>
+      </div>
+    </div>
+    <div id="tchips" class="chips"></div>
+    <div class="trow">
+      <input id="tin">
+      <button id="tsave">Simpan</button>
+      <button id="tclose">Tutup</button>
+    </div>
+  </div>
 </div>
 
 <!-- Bottom Sheet Riwayat -->
@@ -157,7 +186,13 @@ select,input{font:inherit;color:var(--tx);background:var(--card);border:1px soli
     <label for="etype">Aktivitas</label>
     <select id="etype"></select>
     <label for="ets">Waktu Kejadian</label>
-    <input id="ets" type="datetime-local">
+    <div class="trow" style="margin-top:0">
+      <input id="ets" type="datetime-local">
+      <div class="chips" style="margin-top:0">
+        <button type="button" data-eshift="-15">-15m</button>
+        <button type="button" data-eshift="-30">-30m</button>
+      </div>
+    </div>
     <label for="edet">Detail / Catatan</label>
     <input id="edet" type="text" placeholder="Contoh: 120 ml">
     <label for="eby">Dicatat oleh</label>
@@ -172,7 +207,6 @@ select,input{font:inherit;color:var(--tx);background:var(--card);border:1px soli
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
-// Pemetaan Email Akun ke Peran Otomatis
 const ROLE_BY_EMAIL={
   'mehilmy91@gmail.com':'Ayah',
   'efrinita21@gmail.com':'Ibu'
@@ -181,8 +215,16 @@ const ROLE_BY_EMAIL={
 const T={susu:['🍼','Susu','ml, mis. 120'],asi:['🤱','ASI','mis. 100 ml / kiri 15 mnt'],sufor:['🍼','Sufor','ml, mis. 120'],bak:['💧','BAK','catatan'],bab:['💩','BAB','warna / konsistensi'],tidur:['😴','Tidur','catatan'],bangun:['☀️','Bangun','catatan'],gumoh:['🤮','Gumoh','catatan'],obat:['💊','Obat','nama & dosis'],suhu:['🌡️','Suhu','°C, mis. 36.8'],mandi:['🛁','Mandi','catatan'],
   pompa:['🥛','Pompa ASI','ml, mis. 100'],makan:['🍽️','Makan','menu'],minum:['🚰','Minum','ml, mis. 250'],tensi:['🩺','Tensi','mis. 120/80'],bb:['⚖️','Berat','kg, mis. 58.5'],keluhan:['📝','Keluhan','catatan'],olahraga:['🚶','Jalan/senam','menit / catatan']};
 const U={susu:' ml',sufor:' ml',pompa:' ml',minum:' ml',suhu:' °C',bb:' kg'};
+const CHIPS={
+  sufor:['30 ml','60 ml','90 ml','120 ml'],
+  asi:['Kiri 15 mnt','Kanan 15 mnt','DBF 30 mnt','60 ml'],
+  pompa:['50 ml','80 ml','100 ml','150 ml'],
+  minum:['200 ml','250 ml','500 ml'],
+  bab:['Kuning','Hijau','Lembek','Cair'],
+  bak:['Banyak','Sedikit']
+};
 const BTN={anak:['asi','sufor','bak','bab','SLEEP','gumoh','obat','suhu','mandi'],ibu:['pompa','makan','minum','SLEEP','obat','tensi','bb','suhu','keluhan','olahraga']};
-const LAST={anak:[{l:'Susu',t:['asi','sufor','susu']},{l:'BAK',t:['bak']},{l:'BAB',t:['bab']}],ibu:[{l:'Pompa ASI',t:['pompa']},{l:'Makan',t:['makan']},{l:'Minum',t:['minum']},{l:'Obat',t:['obat']}]};
+const LAST={anak:[{l:'Susu',t:['asi','sufor','susu'],warnMin:180},{l:'BAK',t:['bak']},{l:'BAB',t:['bab']}],ibu:[{l:'Pompa ASI',t:['pompa'],warnMin:240},{l:'Makan',t:['makan']},{l:'Minum',t:['minum']},{l:'Obat',t:['obat']}]};
 const NAMA={anak:'Anak',ibu:'Ibu'};
 const GREET={anak:'Hai Adik Ziva, bagaimana hari ini?',ibu:'Hai Ibun Efri, bagaimana hari ini?'};
 const $=id=>document.getElementById(id),p=n=>String(n).padStart(2,'0'),D=t=>new Date(t);
@@ -194,6 +236,7 @@ const dur=m=>m<60?m+' m':Math.floor(m/60)+' j '+p(m%60)+' m';
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<1?'baru saja':dur(m)+' lalu'};
 const setSt=s=>{$('st').textContent=s};
 const map=r=>({id:r.id,ts:new Date(r.ts).getTime(),type:r.type,d:r.detail||'',mn:r.minutes||0,by:r.by_name||'',sub:r.subject||'anak'});
+const buzz=()=>{try{if(navigator.vibrate)navigator.vibrate(25)}catch(e){}};
 
 let rows=[],who='Ayah',tt,ch=null,started=false,sb=null,authed=false,subj=null,editId=null;
 let clkDayOffset=0,clkPeriod=new Date().getHours()<12?'night':'day',clkManual=false,histTab='sess';
@@ -254,10 +297,33 @@ function render(){
   for(const k0 of BTN[subj]){const k=k0==='SLEEP'?(sl?'bangun':'tidur'):k0;
     const b=document.createElement('button'),e=document.createElement('span');
     e.textContent=T[k][0];b.append(e,T[k][1]);b.onclick=()=>tap(k);g.append(b)}
+
   const L=$('last');L.textContent='';
-  const lines=LAST[subj].map(g=>{const r=V.find(x=>g.t.includes(x.type));return g.l+' terakhir: '+(r?hms(r.ts).slice(0,5)+' ('+ago(r.ts)+')'+(g.t.length>1?' · '+T[r.type][1]:''):'-')});
-  if(sl)lines.unshift('😴 Sedang tidur sejak '+hms(sl.ts).slice(0,5)+' ('+ago(sl.ts).replace(' lalu','')+')');
-  for(const t of lines){const d=document.createElement('div');d.textContent=t;L.append(d)}
+  if(sl){
+    const d=document.createElement('div');
+    d.textContent='😴 Sedang tidur sejak '+hms(sl.ts).slice(0,5)+' ('+ago(sl.ts).replace(' lalu','')+')';
+    L.append(d);
+  }
+  for(const item of LAST[subj]){
+    const r=V.find(x=>item.t.includes(x.type));
+    const d=document.createElement('div');
+    if(!r){
+      d.textContent=item.l+' terakhir: -';
+    }else{
+      const elapsedMin=Math.round((Date.now()-r.ts)/60000);
+      const txt=item.l+' terakhir: '+hms(r.ts).slice(0,5)+' ('+ago(r.ts)+')'+(item.t.length>1?' · '+T[r.type][1]:'');
+      if(item.warnMin && elapsedMin>=item.warnMin){
+        const sp=document.createElement('span');
+        sp.className='rem-warn';
+        sp.textContent='⏰ '+txt;
+        d.append(sp);
+      }else{
+        d.textContent=txt;
+      }
+    }
+    L.append(d);
+  }
+
   const st=new Date();st.setHours(0,0,0,0);const z=sumFor(V.filter(r=>r.ts>=st.getTime()));
   $('sum').textContent=subj==='anak'
     ?'Hari ini: Susu '+z.susu+'× ('+z.ml+' ml; ASI '+z.asi+'×, Sufor '+z.sufor+'×) · BAK '+z.bak+'× · BAB '+z.bab+'× · Gumoh '+z.gumoh+'× · Tidur '+dur(z.mn)
@@ -431,7 +497,9 @@ $('tabAll').onclick=()=>{histTab='all';renderHist()};
 
 async function del(id){const{error}=await sb.from('activities').delete().eq('id',id);if(error)return setSt('Gagal menghapus: '+error.message);rows=rows.filter(r=>r.id!==id);render()}
 async function upd(id,patch){const{data,error}=await sb.from('activities').update(patch).eq('id',id).select().single();if(error)return setSt('Gagal menyimpan perubahan: '+error.message);upsert(data);render()}
+
 async function tap(k){
+  buzz();
   const ts=Date.now(),rec={ts:new Date(ts).toISOString(),type:k,detail:'',minutes:null,by_name:who,subject:subj};
   if(k==='bangun'){const s=sleeping();if(s){rec.minutes=Math.max(0,Math.round((ts-s.ts)/60000));rec.detail='tidur '+dur(rec.minutes)}}
   const{data,error}=await sb.from('activities').insert(rec).select().single();
@@ -439,11 +507,43 @@ async function tap(k){
   clkManual=false;syncClockState();
   upsert(data);render();showToast(data.id,k,map(data));
 }
+
+function shiftInputMinutes(inputEl,deltaMin){
+  const cur=new Date(inputEl.value);
+  if(isNaN(cur.getTime()))return;
+  cur.setMinutes(cur.getMinutes()+deltaMin);
+  inputEl.value=toLocalInput(cur.getTime());
+}
+
+document.querySelectorAll('[data-shift]').forEach(b=>{
+  b.onclick=()=>{clearTimeout(tt);shiftInputMinutes($('tts'),Number(b.dataset.shift))};
+});
+document.querySelectorAll('[data-eshift]').forEach(b=>{
+  b.onclick=()=>shiftInputMinutes($('ets'),Number(b.dataset.eshift));
+});
+
 function showToast(id,k,rec){
-  const t=$('toast'),i=$('tin'),dt=$('tts');
-  t.hidden=false;i.value='';i.placeholder=T[k][2];
+  const t=$('toast'),det=$('tdetail'),i=$('tin'),dt=$('tts'),chips=$('tchips');
+  t.hidden=false;
+  det.hidden=true; // Mulai dalam mode ringkas (Opsi 1)
+  i.value='';i.placeholder=T[k][2];
   dt.value=toLocalInput(rec.ts);
-  $('tmsg').textContent='Tercatat sebagai '+who+': '+T[k][1];
+  $('tmsg').textContent='✓ '+T[k][1]+' ('+hms(rec.ts).slice(0,5)+') · '+who;
+
+  // Render quick chips sesuai aktivitas
+  chips.textContent='';
+  for(const label of (CHIPS[k]||[])){
+    const cbtn=document.createElement('button');
+    cbtn.type='button';cbtn.textContent=label;
+    cbtn.onclick=()=>{i.value=label};
+    chips.append(cbtn);
+  }
+
+  $('texp').onclick=()=>{
+    det.hidden=false;
+    clearTimeout(tt); // Hentikan auto-hide saat user ingin edit detail/jam
+  };
+  $('tclose').onclick=()=>{t.hidden=true};
   $('tsave').onclick=async()=>{
     const patch={};
     let v=i.value.trim();
@@ -464,9 +564,11 @@ function showToast(id,k,rec){
     t.hidden=true;
   };
   $('tundo').onclick=()=>{del(id);t.hidden=true};
+
   clearTimeout(tt);
-  tt=setTimeout(()=>{if(document.activeElement!==i && document.activeElement!==dt)t.hidden=true},18000);
+  tt=setTimeout(()=>{if(det.hidden)t.hidden=true},5500);
 }
+
 function openEdit(r){
   editId=r.id;
   const sel=$('etype');sel.textContent='';
